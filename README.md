@@ -1,6 +1,6 @@
 # S.P.O.C.K.
 
-**Sistema Para Organizar Cables Kaóticos**: gestión de switches y routers Juniper (Junos) por SSH, para Windows (Globex).
+**Sistema Para Organizar Cables Kaóticos**: gestión de switches y routers Juniper (Junos) y de switches Arista EOS por SSH, para Windows (Globex).
 
 - **Lee el equipo por SSH** y dibuja:
   - el frontal por miembro del Virtual Chassis / VCF (con su modelo y papel; también VCF mixtas QFX + EX) o por FPC;
@@ -17,12 +17,21 @@
   - NAT (pools, reglas, service-sets).
 - **Aplica de forma segura**. Primero enseña `show | compare` y hace `commit check`. Luego hace `commit confirmed` y lo confirma desde una segunda conexión SSH: si pierdes el acceso, Junos deshace el cambio solo.
 - **Guarda versiones** de cada configuración leída: puedes compararlas, exportarlas y restaurarlas.
+- **Historial atrás y adelante**: una línea de tiempo con «◀ Volver a la anterior» e «Ir a la siguiente ▶». En Juniper usa los rollback del propio equipo, con el mismo `commit confirmed` comprobado; en Arista usa las versiones guardadas.
+- **Switches Arista EOS** (DCS-7050 y similares):
+  - frontal con editor de puerto: descripción, encender o apagar, velocidad, acceso/troncal/ruteado y port-channel;
+  - VLANs con IP e `ip routing` para enrutar entre ellas;
+  - port-channels con LACP;
+  - ACLs entre rangos de IP, VLANs y puertos;
+  - IP de gestión.
+
+  Los cambios se aplican con `configure session` y `commit timer`, se confirman desde otra conexión y se guardan con `write memory`.
 - **Usuarios PPPoE locales** del MX: alta, edición y baja, quién está conectado y desconectar abonados.
 - **Histórico con autor y comentarios**: quién hizo cada cambio y qué se hizo (comentario editable, con quién y cuándo lo escribió).
 - **Servidor** (`spock-servidor.exe`, opcional): lista común de equipos e histórico compartido, entrada con usuario del Directorio Activo o local, y permisos por equipo (ver, leer, cambiar, administrar) para usuarios y grupos. El servidor guarda las contraseñas de los equipos y hace las conexiones SSH, con auditoría.
 - **Configuración**, **ayuda** integrada y **actualización automática firmada**.
 
-Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104 o una VCF mixta.
+Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104, una VCF mixta o un Arista DCS-7050.
 
 ## Descarga
 
