@@ -3,24 +3,29 @@
 **Sistema Para Organizar Cables Kaóticos**: gestión de switches y routers Juniper (Junos) por SSH, para Windows (Globex).
 
 - **Lee el equipo por SSH** y dibuja:
-  - el frontal por miembro del Virtual Chassis o por FPC;
+  - el frontal por miembro del Virtual Chassis / VCF (con su modelo y papel; también VCF mixtas QFX + EX) o por FPC;
   - VLANs, agregados (aeN), rutas estáticas, BGP con el estado de cada sesión;
+  - ACLs: matriz de qué tráfico pasa de una VLAN a otra, filtros de firewall y listas de IPs;
   - en los MX (MX80, MX104…), subinterfaces, servidores PPPoE y NAT de la tarjeta multiservicios.
-- **Topología**: une todos los equipos guardados por sus /30, LLDP, sesiones BGP y rutas estáticas. Pensada, por ejemplo, para dos QFX5100 en Virtual Chassis Fabric con BGP o estáticas hacia un MX.
+- **Topología**: une todos los equipos guardados por sus /30, LLDP, sesiones BGP y rutas estáticas, ordenados por su distancia a Internet (carrier → salida a Internet → lo que sale por ella). Con un asistente para **montar BGP entre dos equipos** (por ejemplo, de la VCF que habla con el carrier hacia el MX) que prepara los dos lados a la vez.
 - **Cambia la configuración**:
   - puertos, VLANs, agregados y rutas;
   - grupos y vecinos BGP, y sus políticas;
+  - ACLs en toda la VCF: permitir o denegar entre VLANs, IPs o listas de IPs de origen y destino, por protocolo y puerto;
   - subinterfaces y bridge-domains;
   - PPPoE (perfiles, VLANs automáticas, pools, RADIUS);
   - NAT (pools, reglas, service-sets).
 - **Aplica de forma segura**. Primero enseña `show | compare` y hace `commit check`. Luego hace `commit confirmed` y lo confirma desde una segunda conexión SSH: si pierdes el acceso, Junos deshace el cambio solo.
 - **Guarda versiones** de cada configuración leída: puedes compararlas, exportarlas y restaurarlas.
+- **Configuración**, **ayuda** integrada y **actualización automática firmada**.
 
-Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF o un MX104 de borde.
+Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104 o una VCF mixta.
 
 ## Descarga
 
 Descarga `spock.exe` de la [última versión](https://github.com/globexticservices/spock/releases/latest) y ábrelo. No necesita instalación.
 Los datos se guardan en `%LOCALAPPDATA%\SPOCK`, y las contraseñas cifradas con DPAPI (solo para tu usuario de Windows).
+
+Desde la 0.3.0 se actualiza solo: al arrancar comprueba si hay una versión nueva aquí, verifica su firma Ed25519 (`version.json`) y la instala; basta con reiniciar. Si vienes de la 0.2.0, descarga la 0.3.0 a mano una vez.
 
 Este repositorio solo contiene las descargas; el código fuente es interno.
