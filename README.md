@@ -17,6 +17,9 @@
   - NAT (pools, reglas, service-sets).
 - **Aplica de forma segura**. Primero enseña `show | compare` y hace `commit check`. Luego hace `commit confirmed` y lo confirma desde una segunda conexión SSH: si pierdes el acceso, Junos deshace el cambio solo.
 - **Guarda versiones** de cada configuración leída: puedes compararlas, exportarlas y restaurarlas.
+- **Usuarios PPPoE locales** del MX: alta, edición y baja, quién está conectado y desconectar abonados.
+- **Histórico con autor y comentarios**: quién hizo cada cambio y qué se hizo (comentario editable, con quién y cuándo lo escribió).
+- **Servidor** (`spock-servidor.exe`, opcional): lista común de equipos e histórico compartido, entrada con usuario del Directorio Activo o local, y permisos por equipo (ver, leer, cambiar, administrar) para usuarios y grupos. El servidor guarda las contraseñas de los equipos y hace las conexiones SSH, con auditoría.
 - **Configuración**, **ayuda** integrada y **actualización automática firmada**.
 
 Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104 o una VCF mixta.
@@ -27,5 +30,17 @@ Descarga `spock.exe` de la [última versión](https://github.com/globexticservic
 Los datos se guardan en `%LOCALAPPDATA%\SPOCK`, y las contraseñas cifradas con DPAPI (solo para tu usuario de Windows).
 
 Desde la 0.3.0 se actualiza solo: al arrancar comprueba si hay una versión nueva aquí, verifica su firma Ed25519 (`version.json`) y la instala; basta con reiniciar. Si vienes de la 0.2.0, descarga la 0.3.0 a mano una vez.
+
+### Servidor
+
+En un Windows unido al dominio, como administrador, con `spock-servidor.exe` de la misma Release:
+
+```
+spock-servidor instalar
+spock-servidor admin admin "contraseña-larga"
+spock-servidor permiso "DOMINIO\Redes" administrar
+```
+
+Queda como servicio «SpockServidor» en el puerto 8444 (HTTPS con certificado propio; `spock-servidor huella` enseña su huella para comprobarla al conectar). En cada PC: «🖧 Servidor…».
 
 Este repositorio solo contiene las descargas; el código fuente es interno.
