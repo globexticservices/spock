@@ -1,6 +1,6 @@
 # S.P.O.C.K.
 
-**Sistema Para Organizar Cables Kaóticos**: gestión de switches y routers Juniper (Junos) y de switches Arista EOS por SSH, para Windows (Globex).
+**Sistema Para Organizar Cables Kaóticos**: gestión de switches y routers Juniper (Junos), switches Arista EOS y routers MikroTik (RouterOS) por SSH, para Windows (Globex).
 
 - **Lee el equipo por SSH** y dibuja:
   - el frontal por miembro del Virtual Chassis / VCF (con su modelo y papel; también VCF mixtas QFX + EX) o por FPC;
@@ -17,7 +17,7 @@
   - NAT (pools, reglas, service-sets).
 - **Aplica de forma segura**. Primero enseña `show | compare` y hace `commit check`. Luego hace `commit confirmed` y lo confirma desde una segunda conexión SSH: si pierdes el acceso, Junos deshace el cambio solo.
 - **Guarda versiones** de cada configuración leída: puedes compararlas, exportarlas y restaurarlas.
-- **Historial atrás y adelante**: una línea de tiempo con «◀ Volver a la anterior» e «Ir a la siguiente ▶». En Juniper usa los rollback del propio equipo, con el mismo `commit confirmed` comprobado; en Arista usa las versiones guardadas.
+- **Historial atrás y adelante**: una línea de tiempo con «◀ Volver a la anterior» e «Ir a la siguiente ▶». En Juniper usa los rollback del propio equipo, con el mismo `commit confirmed` comprobado; en Arista y MikroTik usa las versiones guardadas.
 - **Switches Arista EOS** (DCS-7050 y similares):
   - frontal con editor de puerto: descripción, encender o apagar, velocidad, acceso/troncal/ruteado y port-channel;
   - VLANs con IP e `ip routing` para enrutar entre ellas;
@@ -26,12 +26,22 @@
   - IP de gestión.
 
   Los cambios se aplican con `configure session` y `commit timer`, se confirman desde otra conexión y se guardan con `write memory`.
+- **Routers MikroTik** (RouterOS, sin wifi: RB4011, RB5009, CCR…):
+  - interfaces con sus VLANs e IPs, y **VLANs sobre una interfaz**;
+  - direcciones IP en cualquier interfaz;
+  - servidores PPPoE, perfiles PPP y **pools de IPs**;
+  - **usuarios PPPoE**: alta, edición, baja, búsqueda, conectados y desconectar;
+  - **firewall**: reglas de filter, nat y mangle (ver, activar, desactivar, borrar y crear);
+  - rutas estáticas, nombre, DNS y copia de seguridad en el router.
+
+  Los cambios se aplican en **modo seguro** y se confirman desde otra conexión: si pierdes el acceso, RouterOS los deshace solo.
+- **Seguir VLAN** 🔍: busca una VLAN en todos los equipos (Juniper, Arista y MikroTik), los une por LLDP/MNDP y dibuja por dónde pasa, con el camino de origen a destino puerto a puerto. Los enlaces donde un lado lleva la VLAN y el otro no salen en rojo.
 - **Usuarios PPPoE locales** del MX: alta, edición y baja, quién está conectado y desconectar abonados.
 - **Histórico con autor y comentarios**: quién hizo cada cambio y qué se hizo (comentario editable, con quién y cuándo lo escribió).
 - **Servidor** (`spock-servidor.exe`, opcional): lista común de equipos e histórico compartido, entrada con usuario del Directorio Activo o local, y permisos por equipo (ver, leer, cambiar, administrar) para usuarios y grupos. El servidor guarda las contraseñas de los equipos y hace las conexiones SSH, con auditoría.
 - **Configuración**, **ayuda** integrada y **actualización automática firmada**.
 
-Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104, una VCF mixta o un Arista DCS-7050.
+Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104, una VCF mixta, un Arista DCS-7050 o un MikroTik RB4011.
 
 ## Descarga
 
