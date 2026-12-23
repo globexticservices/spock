@@ -39,6 +39,12 @@
 - **Usuarios PPPoE locales** del MX: alta, edición y baja, quién está conectado y desconectar abonados.
 - **Histórico con autor y comentarios**: quién hizo cada cambio y qué se hizo (comentario editable, con quién y cuándo lo escribió).
 - **Servidor** (`spock-servidor.exe`, opcional): lista común de equipos e histórico compartido, entrada con usuario del Directorio Activo o local, y permisos por equipo (ver, leer, cambiar, administrar) para usuarios y grupos. El servidor guarda las contraseñas de los equipos y hace las conexiones SSH, con auditoría.
+- **RADIUS por MAC** 📡 (en el servidor): da de alta las MACs autorizadas con su VLAN y los PCs entran solos en la VLAN que les toca al enchufarse (MAB en Juniper, Arista y MikroTik). Incluye:
+  - importar y exportar en CSV;
+  - registro de autenticaciones y autorizar desde él;
+  - switches con su secreto compartido;
+  - VLAN opcional para las MACs desconocidas;
+  - la configuración para pegar en cada switch.
 - **Configuración**, **ayuda** integrada y **actualización automática firmada**.
 
 Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104, una VCF mixta, un Arista DCS-7050 o un MikroTik RB4011.
@@ -61,5 +67,12 @@ spock-servidor permiso "DOMINIO\Redes" administrar
 ```
 
 Queda como servicio «SpockServidor» en el puerto 8444 (HTTPS con certificado propio; `spock-servidor huella` enseña su huella para comprobarla al conectar). En cada PC: «🖧 Servidor…».
+
+Para el **RADIUS por MAC**, entra como administrador y abre «📡 RADIUS»:
+
+1. En «Switches», da de alta los switches con su secreto.
+2. En «MACs autorizadas», da de alta las MACs.
+3. En «Ajustes», enciéndelo. Escucha en UDP 1812 y 1813, y el servicio abre esos puertos en el cortafuegos.
+4. «Configurar un switch» te da lo que hay que pegar en cada equipo.
 
 Este repositorio solo contiene las descargas; el código fuente es interno.
