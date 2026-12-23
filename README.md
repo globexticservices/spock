@@ -27,7 +27,7 @@
 
   Los cambios se aplican con `configure session` y `commit timer`, se confirman desde otra conexión y se guardan con `write memory`.
 - **Routers MikroTik** (RouterOS, sin wifi: RB4011, RB5009, CCR…):
-  - interfaces con sus VLANs e IPs, y **VLANs sobre una interfaz**;
+  - frontal con los puertos dibujados igual que en Juniper y Arista, con editor de puerto: comentario, activar, VLANs e IPs, y **VLANs sobre una interfaz**;
   - direcciones IP en cualquier interfaz;
   - servidores PPPoE, perfiles PPP y **pools de IPs**;
   - **usuarios PPPoE**: alta, edición, baja, búsqueda, conectados y desconectar;
