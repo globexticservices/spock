@@ -35,11 +35,12 @@
   - rutas estáticas, nombre, DNS y copia de seguridad en el router.
 
   Los cambios se aplican en **modo seguro** y se confirman desde otra conexión: si pierdes el acceso, RouterOS los deshace solo.
-- **Seguir VLAN** 🔍: busca una VLAN en todos los equipos (Juniper, Arista y MikroTik), los une por LLDP/MNDP y dibuja por dónde pasa, con el camino de origen a destino puerto a puerto. Los enlaces donde un lado lleva la VLAN y el otro no salen en rojo.
+- **Seguir VLAN** 🔍: busca una VLAN en todos los equipos (Juniper, Arista y MikroTik), los une por LLDP/MNDP y dibuja por dónde pasa. Eliges el equipo y el puerto de origen y de destino, y marca el camino de puerto a puerto, avisando si un extremo no lleva la VLAN o la lleva etiquetada. Los enlaces donde un lado lleva la VLAN y el otro no salen en rojo.
 - **Usuarios PPPoE locales** del MX: alta, edición y baja, quién está conectado y desconectar abonados.
 - **Histórico con autor y comentarios**: quién hizo cada cambio y qué se hizo (comentario editable, con quién y cuándo lo escribió).
 - **Servidor** (`spock-servidor.exe`, opcional): lista común de equipos e histórico compartido, entrada con usuario del Directorio Activo o local, y permisos por equipo (ver, leer, cambiar, administrar) para usuarios y grupos. El servidor guarda las contraseñas de los equipos y hace las conexiones SSH, con auditoría.
 - **RADIUS por MAC** 📡 (en el servidor): da de alta las MACs autorizadas con su VLAN y los PCs entran solos en la VLAN que les toca al enchufarse (MAB en Juniper, Arista y MikroTik). Incluye:
+  - listas de MACs con su VLAN (cambiar la VLAN de la lista las mueve a todas) y acciones en bloque;
   - importar y exportar en CSV;
   - registro de autenticaciones y autorizar desde él;
   - switches con su secreto compartido;
@@ -47,7 +48,7 @@
   - la configuración para pegar en cada switch.
 - **Configuración**, **ayuda** integrada y **actualización automática firmada**.
 
-Sin equipo a mano, «Abrir un ejemplo» carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104, una VCF mixta, un Arista DCS-7050 o un MikroTik RB4011.
+Sin equipo a mano, «Abrir un ejemplo» abre el RADIUS por MAC con un simulador que hace de switch, o carga un EX4300, un QFX5100 VCF con BGP al carrier, un MX104, una VCF mixta, un Arista DCS-7050 o un MikroTik RB4011.
 
 ## Descarga
 
